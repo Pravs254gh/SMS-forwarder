@@ -35,6 +35,11 @@ class MainActivity : AppCompatActivity() {
 
         requestPermissionsIfNeeded()
         loadSettings()
+        val prefs = getSharedPreferences(prefsName, MODE_PRIVATE)
+        if (prefs.getBoolean("enabled", false)) {
+            startForwarderService()
+        }
+
 
         saveButton.setOnClickListener {
             saveSettings()
